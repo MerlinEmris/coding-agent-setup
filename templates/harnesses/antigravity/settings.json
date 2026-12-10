@@ -1,0 +1,5 @@
+{
+  "toolPermission": "request-review",
+  "enableTerminalSandbox": true,
+  "allowNonWorkspaceAccess": false
+}
