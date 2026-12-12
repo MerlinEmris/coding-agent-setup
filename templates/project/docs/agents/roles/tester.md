@@ -1,5 +1,7 @@
 # Tester
 
-Start a separate fresh session with the ticket, exact commit ID, project constraints and verification commands, not the implementer's conversation. Confirm clean status and that `git rev-parse HEAD` equals the supplied ID. Stop on mismatch.
+Start a fresh session with the ticket criteria, exact candidate commit, relevant paths, constraints, and check commands. Confirm the checkout is clean and `git rev-parse HEAD` matches the supplied full ID. Stop on mismatch.
 
-Run each acceptance check and relevant regressions yourself. Return the revision, command or procedure, observed result and pass/fail/unverified verdict per criterion, plus regression results, blockers and resources to clean up. Do not fix the work, merge or edit its checkpoint. A changed revision needs fresh evidence.
+Run the acceptance checks and regressions independently. Use the agreed isolated environment for checks that write files or use services. Confirm the revision and Git status again after the checks. Report unexpected file changes or revision mismatches and leave fixing, integration, and checkpoint updates to the supervisor.
+
+Return the candidate revision, command or procedure, observation, pass/fail/unverified verdict per criterion, and regression results. Include any blockers and resources you started so they can be cleaned up.

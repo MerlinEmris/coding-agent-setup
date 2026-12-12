@@ -4,14 +4,12 @@
 
 ## Set up and run
 
-- Install [required project tools and versions].
-- Set up the project with `<local setup command>`.
-- Launch with `<local launch command>`.
+[Keep existing commands and prerequisites. List available setup and launch commands with their working directories. For an empty project, record what has to exist before there is a command to run.]
 
 ## Verify
 
-Run `<smoke command>`. See [testing](docs/testing.md) for the expected result and other checks.
+[Record the smallest runnable check, its expected result, and any test prerequisites. If application checks are not applicable yet, state when to add the first test. In full layout, link to the testing guide. In compact layout, keep the relevant conventions and checks here or link to existing docs.]
 
 ## Plan or resume work
 
-Start with the [agent setup profile](docs/agents/setup.md) for the project’s harnesses and worktree instructions. Find the ticket in the [spec index](docs/specs/README.md) and read its checkpoint for the exact revision, evidence, blocker, and next action. Follow the [workflow](docs/agents/workflow.md) to plan, run, or recover a ticket.
+See the [agent setup profile](docs/agents/setup.md) for approved tools, models, worktree instructions, and setup recovery. Use the [spec index](docs/specs/README.md) to start a spec or find an existing ticket. Resume from the ticket checkpoint on its spec branch.

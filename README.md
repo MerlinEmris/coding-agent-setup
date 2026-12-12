@@ -1,35 +1,38 @@
 # Coding agent setup
 
-Give your coding agent a link to this repository to set up a new or existing project. The agent inspects the target, asks about unresolved decisions, and presents a file-by-file plan. Once you approve it, the agent applies the setup and runs the available checks.
+Give a coding agent a link to this repository to set up a new or existing single-package project. The agent inspects the project, asks about open decisions, and shows the files and checks for approval before editing.
 
 ## Use it in a project
 
 Open the project in your coding agent and send this prompt with the link filled in.
 
-> Set up the AI coding agent workflow in this project using `REPOSITORY_URL`. Follow SETUP.md from that source. Confirm the target project, ask me for any missing choices, and show me the proposed files and checks for approval before editing.
+> Set up the AI coding agent workflow in this project using `REPOSITORY_URL`. Follow SETUP.md from that source. Confirm the target, ask me for any missing choices, and show me the proposed files and checks for approval before editing.
 
-Use the repo URL for the current default branch, a release tag for a named version, or a [commit permalink](https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files) for an exact version. The agent records the resolved commit in the target project so you can review updates later.
+Use the repo URL for its current default branch, a release tag for a named version, or a commit permalink for an exact version. The agent records the resolved commit in the project so you can review updates. [Setup procedure](SETUP.md) · [Commit permalinks](https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files)
 
-The setup is project-local. It works with [Pi](docs/harnesses/pi.md), [Codex](docs/harnesses/codex.md), [Claude Code](docs/harnesses/claude-code.md), and [Antigravity](docs/harnesses/antigravity.md). Pick one primary harness and a different fallback, approve their models, and set the project’s active-ticket limit. A project can use [TUIOS](docs/tuios.md) if it is already available.
+## Choose a setup
 
-## What you get
+| Choice | What it includes |
+| --- | --- |
+| Compact | README, agent instructions, Markdown setup profile, skills, role guides, and spec and ticket templates. Use the project's existing docs for architecture, style, tests, and design. |
+| Full | Everything in compact plus separate architecture, code style and testing guides, and a design guide for UI projects. |
 
-- A short `AGENTS.md` and a human README with setup and recovery instructions. Existing project guidance is reused.
-- Project-specific architecture, code style, testing, and UI design guidance where applicable.
-- Config for your chosen harnesses and [skills](docs/skills.md) for decision interviews, planning, focused coding, and clear writing.
-- A [spec workflow](templates/project/docs/agents/workflow.md) with linked tickets, fresh implementer and independent tester sessions, test-first checks, checkpoints, and local Git integration.
-- A read-only [setup check](scripts/check-setup.py) for the assembled project files and config syntax. The target project’s tests and harness checks run separately when available.
+Choose a primary harness and a distinct fallback if one is available. Use fresh sessions for each ticket's implementer and tester, even with one harness. Approve hosted or local models for the roles they can run. TUIOS is optional if already installed. [Pi](docs/harnesses/pi.md) · [Codex](docs/harnesses/codex.md) · [Claude Code](docs/harnesses/claude-code.md) · [Antigravity](docs/harnesses/antigravity.md) · [Other tools](docs/harnesses/generic.md) · [Models](docs/models.md) · [TUIOS](docs/tuios.md)
 
-## Update a setup
+The workflow uses linked tickets, failing tests before implementation, independent verification, checkpoints, and local Git integration. Ponytail is required for coding. Use the reviewed pinned download or a matching local copy when offline. [Workflow](templates/project/docs/agents/workflow.md) · [Skills](docs/skills.md)
 
-Give the agent the newer link and ask it to update the existing setup. It reads the recorded source commit, compares both template revisions against your project, and proposes only the changes your project needs. See the [setup procedure](SETUP.md#update-an-existing-setup).
+## Verify or update
+
+The read-only checker covers the files and settings syntax for the selected layout and harnesses. Use the Markdown checklist to review the actual configuration, then launch the harnesses and run available project tests. [Verification steps](SETUP.md#5-verify-and-hand-off)
+
+To update, give the agent the newer guide link. It compares both source revisions with your local files and shows the proposed diff before applying changes. For an interrupted setup, use the recorded pending revision and remaining steps. [Update procedure](SETUP.md#update-an-existing-setup) · [Resume procedure](SETUP.md#resume-an-interrupted-setup)
 
 ## Verify this repository
 
-The verifier and its tests use Python 3.11 or later and the standard library.
+Use Python 3.11 or later and the standard library.
 
 ```sh
 python3 -B -m unittest discover -s tests -v
 ```
 
-See [SETUP.md](SETUP.md) for the full agent procedure and [LICENSE](LICENSE) for reuse terms.
+See the [MIT license](LICENSE) for reuse terms.
