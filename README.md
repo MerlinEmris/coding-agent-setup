@@ -36,3 +36,7 @@ python3 -B -m unittest discover -s tests -v
 ```
 
 See the [MIT license](LICENSE) for reuse terms.
+
+## Contribute or report a problem
+
+Read the [contribution guide](CONTRIBUTING.md) to propose a change. Use GitHub Issues to [report a setup problem](https://github.com/MerlinEmris/coding-agent-setup/issues/new/choose). Follow the [security policy](SECURITY.md) to report suspected security issues privately and the [code of conduct](CODE_OF_CONDUCT.md) when participating.

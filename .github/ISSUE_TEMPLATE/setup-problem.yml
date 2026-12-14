@@ -1,0 +1,40 @@
+name: Setup problem
+description: Report a problem using the setup guide.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Follow the [security policy](https://github.com/MerlinEmris/coding-agent-setup/blob/main/SECURITY.md) to report suspected security issues privately.
+  - type: input
+    id: guide-revision
+    attributes:
+      label: Guide revision
+      description: Enter the release tag or commit SHA of the setup guide you used.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Setup environment
+      description: Include the harness and version, OS and shell, and setup layout (compact or full).
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: List the setup steps or commands that reproduce the problem. Use placeholder data.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+      description: Describe what you expected to happen and what happened.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized logs (optional)
+      description: Include only relevant output. Remove credentials, private paths, and other sensitive data before posting.
